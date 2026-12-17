@@ -26,7 +26,63 @@
                 c) هل يمكن لكلاس أن يرث من عدة Abstract Classes؟ وهل يمكنه تطبيق عدة Interfaces؟
                    - في C# لا يمكن للكلاس أن يرث من أكثر من Abstract Class واحد (لا توجد وراثة متعددة للكلاسات).
                    - نعم، يمكن للكلاس تطبيق عدة Interfaces في الوقت نفسه.
-              */            
+              */
+            #endregion
+            #region Practical Questions
+            // a, b, c: Create shipments
+            var standard = new StandardShipment(
+                trackingCode: "SH001",
+                description: "Laptop",
+                weight: 9m,
+                deliveryFee: 50m,
+                destination: new DeliveryAddress("Egypt", "Cairo", "Tahrir St"));
+
+            var express = new ExpressShipment(
+                trackingCode: "SH002",
+                description: "Smartphone",
+                weight: 4m,
+                deliveryFee: 50m,
+                extraFee: 30m,
+                destination: new DeliveryAddress("Egypt", "Giza", "Haram St"));
+
+            var international = new InternationalShipment(
+                trackingCode: "SH003",
+                description: "Camera Kit",
+                weight: 8m,
+                deliveryFee: 100m,
+                destinationCountry: "Germany",
+                destination: new DeliveryAddress("Germany", "Berlin", "Alexanderplatz"));
+
+            // d: Add all shipments to DeliveryCenter
+            var center = new DeliveryCenter();
+            center.AddShipment(standard);
+            center.AddShipment(express);
+            center.AddShipment(international);
+
+            // e: Print all shipment details
+            center.PrintAllShipments();
+
+            // f: Print tracking status of every shipment
+            center.PrintTrackingStatuses();
+
+            // g: Print insurance cost of every shipment
+            center.PrintAllInsurances();
+
+            // h: Store in ITrackable[] and print tracking statuses
+            ITrackable[] trackables = { standard, express, international };
+            foreach (ITrackable t in trackables)
+            {
+                _ = t.GetTrackingStatus();
+            }
+
+            // i: Store in IInsurable[] and print insurance values
+            IInsurable[] insurables = { standard, express, international };
+            foreach (IInsurable i in insurables)
+            {
+                _ = i.CalculateInsurance();
+            }
+
+            Console.WriteLine("Interface Polymorphism Demonstrated Successfully.");
             #endregion
 
         }
